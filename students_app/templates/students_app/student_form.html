@@ -1,0 +1,35 @@
+{% extends 'students_app/base.html' %}
+{% block content %}
+<h1>სტუდენტის რეგისტრაცია</h1>
+<p>შეავსეთ ყველა სავალდებულო ველი.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="field">
+        <label for="{{ form.first_name.id_for_label }}">სახელი</label>
+        {{ form.first_name }}
+        {{ form.first_name.errors }}
+    </div>
+    <div class="field">
+        <label for="{{ form.last_name.id_for_label }}">გვარი</label>
+        {{ form.last_name }}
+        {{ form.last_name.errors }}
+    </div>
+    <div class="field">
+        <label for="{{ form.email.id_for_label }}">ელფოსტა</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+    <div class="field">
+        <label for="{{ form.age.id_for_label }}">ასაკი</label>
+        {{ form.age }}
+        {{ form.age.errors }}
+    </div>
+    <div class="field">
+        <label for="{{ form.course.id_for_label }}">კურსის დასახელება</label>
+        {{ form.course }}
+        {{ form.course.errors }}
+    </div>
+    <button type="submit">რეგისტრაცია</button>
+</form>
+{% endblock %}

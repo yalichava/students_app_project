@@ -1,0 +1,7 @@
+{% extends 'students_app/base.html' %}
+{% block title %}რეგისტრაცია დასრულებულია{% endblock %}
+{% block content %}
+<h1>რეგისტრაცია წარმატებით დასრულდა!</h1>
+<p>სტუდენტის მონაცემები შენახულია.</p>
+<a class="button" href="{% url 'students_app:register' %}">ახალი რეგისტრაცია</a>
+{% endblock %}
